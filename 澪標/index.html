@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="google-site-verification" content="-x9_WF5ViYcKp_dh7dW-PNZaC8wjnAIkJ4OHNh90qww" />
+
+    <title>一般社団法人 澪標（みおつくし） | 公式サイト</title>
+    <meta name="description" content="一般社団法人 澪標（みおつくし）の公式サイト。伝統文化の保全継承、社殿の護持運営、神事の厳修、供養・終活支援を通じ、未来へ続く航路を照らします。 ">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mincho: ['"Noto Serif JP"', 'serif'],
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        shrine: {
+                            deep: '#0B1A30',      /* 深海を表す深い紺藍色 */
+                            blue: '#1A365D',      /* 厳かな海のネイビー */
+                            wave: '#4A7A96',      /* 穏やかな波を連想させる青灰色 */
+                            red: '#C82333',       /* 神社の鳥居・朱赤 */
+                            gold: '#C5A059',      /* 航路を照らす、澪標の輝き・金色 */
+                            cream: '#FAF9F5',     /* 柔らかく温かみのある和紙のような背景色 */
+                            gray: '#F0F2F5'       /* 補色用の薄い砂色 */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 和紙調の背景質感 */
+        .washi-bg {
+            background-color: #FAF9F5;
+            background-image: radial-gradient(#E8E5DA 1px, transparent 0), radial-gradient(#E8E5DA 1px, transparent 0);
+            background-size: 12px 12px;
+            background-position: 0 0, 6px 6px;
+        }
+        /* 縦書きテキスト（和風情緒を演出） */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+    </style>
+</head>
+<body class="font-sans washi-bg text-shrine-deep">
+
+    <header class="sticky top-0 z-50 bg-shrine-cream/95 backdrop-blur-md border-b border-shrine-gold/20 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-4 group">
+                <span class="text-shrine-blue transition-transform duration-500 group-hover:scale-105">
+                   <img src="genji-koh-miotsukushi_2.png" alt="澪標ロゴ" class="w-9 h-9 object-contain">
+                </span>
+                <div class="font-mincho leading-tight">
+                    <span class="text-[10px] text-shrine-wave block tracking-widest font-semibold">一般社団法人</span>
+                    <span class="text-xl font-bold tracking-widest text-shrine-blue">澪 標 <span class="text-xs font-normal text-gray-500">（みおつくし）</span></span>
+                </div>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 font-mincho text-sm tracking-widest font-semibold">
+                <a href="#about" class="hover:text-shrine-red transition-colors duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-shrine-red hover:after:w-full after:transition-all">設立趣意</a>
+                <a href="#info" class="hover:text-shrine-red transition-colors duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-shrine-red hover:after:w-full after:transition-all">法人概要</a>
+                <a href="#business" class="hover:text-shrine-red transition-colors duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-shrine-red hover:after:w-full after:transition-all">事業内容</a>
+                <a href="#announcements" class="hover:text-shrine-red transition-colors duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-shrine-red hover:after:w-full after:transition-all">決算公告</a>
+            </nav>
+            
+            <button onclick="toggleMobileMenu()" class="md:hidden text-shrine-blue focus:outline-none" aria-label="メニューを開閉">
+                <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-shrine-cream border-t border-shrine-gold/10 px-6 py-6 space-y-4 font-mincho tracking-widest text-center shadow-lg">
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-shrine-blue hover:text-shrine-red">設立趣意</a>
+            <a href="#info" onclick="toggleMobileMenu()" class="block py-2 text-shrine-blue hover:text-shrine-red">法人概要</a>
+            <a href="#business" onclick="toggleMobileMenu()" class="block py-2 text-shrine-blue hover:text-shrine-red">事業内容</a>
+            <a href="#announcements" onclick="toggleMobileMenu()" class="block py-2 text-shrine-blue hover:text-shrine-red">決算公告</a>
+        </div>
+    </header>
+
+    <section class="relative h-[650px] overflow-hidden flex items-center bg-shrine-deep">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1542044896530-05d85be9b11a?auto=format&fit=crop&w=1920&q=80" 
+                 alt="静かなる海の地平線と厳かな朱の鳥居" 
+                 class="w-full h-full object-cover opacity-45 select-none pointer-events-none"
+                 onerror="this.src='https://placehold.co/1920x1080/0d1b2a/ffffff?text=Miotukushi+Sea+and+Shrine'">
+            <div class="absolute inset-0 bg-gradient-to-r from-shrine-deep/90 via-shrine-deep/60 to-transparent"></div>
+        </div>
+
+        <div class="relative z-20 max-w-7xl mx-auto px-6 w-full flex justify-between items-center text-white">
+            <div class="max-w-2xl">
+                <span class="text-shrine-gold font-mincho tracking-[0.3em] text-xs md:text-sm border-b border-shrine-gold/50 pb-2 mb-6 inline-block font-semibold">
+                    一般社団法人 澪標
+                </span>
+                <h1 class="text-3xl md:text-5xl font-mincho font-bold leading-relaxed tracking-wider mb-6">
+                    海の如く深く、<br class="md:hidden">波の如く永劫に。<br>
+                    未来の航路を照らす<br class="md:hidden">「標」として。
+                </h1>
+                <p class="text-gray-300 font-sans text-sm md:text-base leading-relaxed max-w-md">
+                    私たちは、海が紡ぐ豊かな歴史と日本文化、神道の本質を重んじ、社殿の厳かなる維持と文化保全を通して、揺るぎない「導標（みちしるべ）」であり続けます。
+                </p>
+                <div class="mt-8">
+                    <a href="#about" class="inline-flex items-center gap-3 border border-white/60 hover:border-shrine-gold hover:text-shrine-gold text-white px-6 py-3.5 tracking-widest font-mincho text-sm transition-all duration-300 rounded backdrop-blur-sm group">
+                        私たちの想い <i class="fa-solid fa-chevron-down text-xs transition-transform duration-300 group-hover:translate-y-1"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-6 text-shrine-gold font-mincho mr-12 select-none">
+                <p class="vertical-text text-lg tracking-[0.4em] font-light border-l border-shrine-gold/30 pl-4 text-white/80">心清らかに 伝統を海原へ響かせる</p>
+                <p class="vertical-text text-2xl tracking-[0.3em] font-bold">日本文化の航路を照らす</p>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 w-full h-[6px] bg-shrine-gold/80 z-20"></div>
+    </section>
+
+    <section id="about" class="py-24 md:py-32 max-w-4xl mx-auto px-6 text-center relative z-20">
+        <span class="text-shrine-red font-mincho text-xs tracking-widest font-semibold block mb-3 uppercase">FOUNDING INTENT</span>
+        <h2 class="text-2xl md:text-3xl font-mincho font-bold tracking-widest text-shrine-blue mb-12">設立趣意・ご挨拶 現在準備中</h2>
+        
+        <div class="space-y-8 font-sans text-base md:text-lg text-gray-700 leading-loose text-justify md:text-center max-w-3xl mx-auto">
+            <p>
+                古来より我が国は、海から届く自然の恵みを敬い、八百万の神々に感謝を捧げながら、水と緑、空間、形成、そして信仰を中心とした独自の精神文化を育んでまいりました。
+            </p>
+            <p>
+                法人の名に冠した「澪標（みおつくし）」とは、浅瀬の多い水路において、往来する船が迷うことなく進めるよう、正しい航路を示した木標です。私たちは、現代という変化の激しい時代のなかにあっても、人々が和の精神、すなわち「日本文化」という原点を見失わないよう、行く手を優しく照らす導標でありたいと願っています。
+            </p>
+            <p>
+                当法人は、精神的支柱となる社殿の護持と、これに紐づく厳かな伝統神事の厳修を通じて、日々の社運隆昌と安全を祈願するとともに、長年にわたり培われてきた日本固有の美学、美術、信仰の心を静かに次の世代へと引き継いでまいります。
+            </p>
+            <p>
+                一般社団法人 澪標は、高い透明性と確固たる使命感のもと、日本文化の真髄を守り抜き、次世代へと受け継ぐ航海を続けてまいります。 
+            </p>
+        </div>
+        
+        <div class="mt-16 flex justify-center items-center gap-4">
+            <div class="h-[1px] w-12 bg-shrine-gold/40"></div>
+            <p class="font-mincho tracking-widest text-shrine-blue font-bold">代表理事 　 澪標 護</p>
+            <div class="h-[1px] w-12 bg-shrine-gold/40"></div>
+        </div>
+    </section>
+
+    <section id="info" class="py-24 bg-shrine-gray border-y border-shrine-gold/20">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-shrine-red font-mincho text-xs tracking-widest font-semibold block mb-3">ORGANIZATION</span>
+                <h2 class="text-2xl md:text-3xl font-mincho font-bold tracking-widest text-shrine-blue">法人概要</h2>
+            </div>
+            
+            <div class="bg-white rounded shadow-sm border border-shrine-gold/20 overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <tbody>
+                        <tr class="border-b border-shrine-gray">
+                            <th class="w-1/4 p-5 md:p-6 bg-shrine-cream font-mincho text-shrine-blue font-bold tracking-wider text-sm md:text-base">法人名</th>
+                            <td class="p-5 md:p-6 text-sm md:text-base text-gray-700 font-medium">一般社団法人 澪標</td>
+                        </tr>
+                        <tr class="border-b border-shrine-gray">
+                            <th class="p-5 md:p-6 bg-shrine-cream font-mincho text-shrine-blue font-bold tracking-wider text-sm md:text-base">代表理事</th>
+                            <td class="p-5 md:p-6 text-sm md:text-base text-gray-700">澪標 護</td>
+                        </tr>
+                        <tr class="border-b border-shrine-gray">
+                            <th class="p-5 md:p-6 bg-shrine-cream font-mincho text-shrine-blue font-bold tracking-wider text-sm md:text-base">設立年月日</th>
+                            <td class="p-5 md:p-6 text-sm md:text-base text-gray-700">令和8年（2026年）5月15日</td>
+                        </tr>
+                        <tr class="border-b border-shrine-gray">
+                            <th class="p-5 md:p-6 bg-shrine-cream font-mincho text-shrine-blue font-bold tracking-wider text-sm md:text-base">主たる事務所</th>
+                            <td class="p-5 md:p-6 text-sm md:text-base text-gray-700 leading-relaxed">
+                                〒104-0061<br>
+                                東京都中央区銀座 一丁目2番3号（例）<br>
+                                <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-shrine-red hover:underline mt-2 font-semibold">
+                                    <i class="fa-solid fa-location-dot"></i> Googleマップで見る
+                                </a>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-shrine-gray">
+                            <th class="p-5 md:p-6 bg-shrine-cream font-mincho text-shrine-blue font-bold tracking-wider text-sm md:text-base">目的（事業内容）</th>
+                            <td class="p-5 md:p-6 text-sm md:text-base text-gray-700 leading-relaxed">
+                                <ol class="list-decimal pl-5 space-y-3.5 font-sans">
+                                    <li>神社の創設、設置、維持管理および運営に関する事業。</li>
+                                    <li>祭祀、神事、各種祈祷、儀礼、並びに海洋散骨その他自然葬等による供養の企画、立案、執行および運営。</li>
+                                    <li>ペットの火葬、葬儀、供養に関する事業。</li>
+                                    <li>終活、生前整理、遺言、相続、身元保証等に関する相談業務、情報提供および支援事業。</li>
+                                    <li>神社札、御守、御朱印その他の授与品・縁起物の企画、製造、オンライン等での頒布。</li>
+                                    <li>インターネット等を活用した神道文化の情報発信、オンライン参拝およびコミュニティの運営事業。</li>
+                                    <li>神道文化、伝統芸能、日本の歴史に関する講演会、セミナー、イベントの企画および運営。</li>
+                                    <li>崇敬会（会員組織）の運営および会員相互の交流事業。</li>
+                                    <li>将来的な社殿（礼拝施設）の建立および境内地の取得に関する信徒・賛同者からの寄付金の募金活動。</li>
+                                    <li>その他当法人の目的を達成するために必要な事業。</li>
+                                </ol>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="p-5 md:p-6 bg-shrine-cream font-mincho text-shrine-blue font-bold tracking-wider text-sm md:text-base">備考</th>
+                            <td class="p-5 md:p-6 text-sm text-gray-500 leading-relaxed">
+                                当法人の維持する社殿は関係者向けの祭祀を主目的としており、一般的な観光・参拝の受付は行っておりません。
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="business" class="py-24 max-w-6xl mx-auto px-6">
+        <div class="text-center mb-20">
+            <span class="text-shrine-red font-mincho text-xs tracking-widest font-semibold block mb-3 uppercase">OUR MISSION</span>
+            <h2 class="text-2xl md:text-3xl font-mincho font-bold tracking-widest text-shrine-blue">主要事業内容</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white rounded border border-shrine-gold/20 hover:border-shrine-red/30 hover:-translate-y-0.5 transition-all duration-300 shadow-sm flex flex-col items-center text-center p-8">
+                <div class="w-16 h-16 rounded-full bg-shrine-cream flex items-center justify-center text-shrine-red text-2xl mb-6 shadow-sm border border-shrine-gold/10">
+                    <i class="fa-solid fa-torii-gate"></i>
+                </div>
+                <h3 class="font-mincho text-xl font-bold tracking-wider text-shrine-blue mb-4">社殿の護持運営</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    定款第1項に則り、当法人が護持する社殿および神社の創設・維持管理を厳粛に行います。関係者・信徒の安寧・繁栄を祈る神事や祭祀を粛々と執り行います。
+                </p>
+            </div>
+            
+            <div class="bg-white rounded border border-shrine-gold/20 hover:border-shrine-red/30 hover:-translate-y-0.5 transition-all duration-300 shadow-sm flex flex-col items-center text-center p-8">
+                <div class="w-16 h-16 rounded-full bg-shrine-cream flex items-center justify-center text-shrine-red text-2xl mb-6 shadow-sm border border-shrine-gold/10">
+                    <i class="fa-solid fa-hands-praying"></i>
+                </div>
+                <h3 class="font-mincho text-xl font-bold tracking-wider text-shrine-blue mb-4">各種供養と終活支援</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    海洋散骨などの自然葬、並びに大切なペットの火葬・供養まで親身に執行します。生前整理や相続、身元保証といった終活に関わる総合的な相談支援を承ります。
+                </p>
+            </div>
+            
+            <div class="bg-white rounded border border-shrine-gold/20 hover:border-shrine-red/30 hover:-translate-y-0.5 transition-all duration-300 shadow-sm flex flex-col items-center text-center p-8">
+                <div class="w-16 h-16 rounded-full bg-shrine-cream flex items-center justify-center text-shrine-red text-2xl mb-6 shadow-sm border border-shrine-gold/10">
+                    <i class="fa-solid fa-dharmachakra"></i>
+                </div>
+                <h3 class="font-mincho text-xl font-bold tracking-wider text-shrine-blue mb-4">神道文化の継承と普及</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    伝統授与品の頒布、インターネットを通じた神道文化の魅力発信、オンライン参拝コミュニティの構築など、現代に即した形態で和の精神を世界へ紡ぎます。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="announcements" class="py-24 bg-shrine-gray border-y border-shrine-gold/20 text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <span class="text-shrine-red font-mincho text-xs tracking-widest font-semibold block mb-3 uppercase">PUBLIC NOTICE</span>
+            <h2 class="text-2xl md:text-3xl font-mincho font-bold tracking-widest text-shrine-blue mb-4">決算公告</h2>
+            <p class="text-gray-500 font-sans text-sm mb-12 leading-relaxed">
+                一般社団法人及び一般財団法人に関する法律第128条第3項に基づき、<br class="hidden md:inline">貸借対照表（決算公告）を公開しています。
+            </p>
+            
+            <div class="bg-white rounded shadow-sm border border-shrine-gold/20 p-6 md:p-8 max-w-2xl mx-auto space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-center p-5 bg-shrine-cream rounded hover:border-shrine-red border border-transparent transition-all duration-300 gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="text-shrine-red text-xl"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+                        <div class="text-left">
+                            <h4 class="font-mincho font-bold text-shrine-blue">令和8年度（第1期）決算公告</h4>
+                            <p class="text-xs text-gray-400">（※現在設立間もないため、決算が確定し次第こちらへ掲載されます）</p>
+                        </div>
+                    </div>
+                    <button onclick="openNoticeModal('1')" class="bg-shrine-blue text-white px-5 py-2.5 text-xs font-semibold hover:bg-shrine-red transition-colors duration-300 rounded whitespace-nowrap shadow-sm shadow-shrine-blue/20">
+                        貸借対照表を開く（見本）
+                    </button>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row justify-between items-center p-5 bg-shrine-cream rounded border border-dashed border-gray-300 gap-4">
+                    <div class="flex items-center gap-3 opacity-60">
+                        <span class="text-gray-400 text-xl"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+                        <div class="text-left">
+                            <h4 class="font-mincho font-bold text-gray-400">令和9年度（第2期）決算公告</h4>
+                            <p class="text-xs text-gray-400">現在、期中（決算期後に更新されます）</p>
+                        </div>
+                    </div>
+                    <span class="text-gray-400 text-xs px-4 py-2 border border-gray-300 rounded whitespace-nowrap select-none">準備中</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="notice-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-shrine-cream rounded shadow-xl border border-shrine-gold/30 max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-shrine-gold/20 flex justify-between items-center sticky top-0 bg-shrine-cream z-10">
+                <h3 class="font-mincho font-bold text-xl text-shrine-blue" id="modal-title">決算公告 - 貸借対照表（見本）</h3>
+                <button onclick="closeNoticeModal()" class="text-gray-400 hover:text-shrine-red text-2xl" aria-label="閉じる">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 md:p-8 font-sans" id="modal-content">
+                <div class="text-center mb-6">
+                    <h4 class="text-lg font-bold text-shrine-blue font-mincho">貸借対照表</h4>
+                    <p class="text-xs text-gray-500">令和9年3月31日現在 （単位：円）</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm border border-gray-300 text-left">
+                        <thead>
+                            <tr class="bg-shrine-gray border-b border-gray-300 text-shrine-blue font-mincho">
+                                <th class="p-3 border-r border-gray-300 w-1/2">科目</th>
+                                <th class="p-3">金額</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-gray-100 font-bold border-b border-gray-300">
+                                <td class="p-3 border-r border-gray-300" colspan="2">【資産の部】</td>
+                            </tr>
+                            <tr class="border-b border-gray-300">
+                                <td class="p-3 pl-8 border-r border-gray-300">流動資産 (現金預金等)</td>
+                                <td class="p-3 text-right font-mono">3,000,000</td>
+                            </tr>
+                            <tr class="border-b border-gray-300">
+                                <td class="p-3 pl-8 border-r border-gray-300">固定資産 (基本財産等)</td>
+                                <td class="p-3 text-right font-mono">10,000,000</td>
+                            </tr>
+                            <tr class="border-b border-gray-300 bg-shrine-cream/40 font-semibold">
+                                <td class="p-3 border-r border-gray-300 text-shrine-red">資産合計</td>
+                                <td class="p-3 text-right text-shrine-red font-mono">13,000,000</td>
+                            </tr>
+                            <tr class="bg-gray-100 font-bold border-b border-gray-300">
+                                <td class="p-3 border-r border-gray-300" colspan="2">【負債の部】</td>
+                            </tr>
+                            <tr class="border-b border-gray-300">
+                                <td class="p-3 pl-8 border-r border-gray-300">流動負債 (未払金)</td>
+                                <td class="p-3 text-right font-mono">0</td>
+                            </tr>
+                            <tr class="border-b border-gray-300 bg-shrine-cream/40 font-semibold">
+                                <td class="p-3 border-r border-gray-300">負債合計</td>
+                                <td class="p-3 text-right font-mono">0</td>
+                            </tr>
+                            <tr class="bg-gray-100 font-bold border-b border-gray-300">
+                                <td class="p-3 border-r border-gray-300" colspan="2">【正味財産の部】</td>
+                            </tr>
+                            <tr class="border-b border-gray-300">
+                                <td class="p-3 pl-8 border-r border-gray-300">基金（一般社団法人の設立基本財産）</td>
+                                <td class="p-3 text-right font-mono">10,000,000</td>
+                            </tr>
+                            <tr class="border-b border-gray-300">
+                                <td class="p-3 pl-8 border-r border-gray-300">代替基金</td>
+                                <td class="p-3 text-right font-mono">3,000,000</td>
+                            </tr>
+                            <tr class="border-b border-gray-300 bg-shrine-cream/40 font-semibold">
+                                <td class="p-3 border-r border-gray-300">正味財産合計</td>
+                                <td class="p-3 text-right font-mono">13,000,000</td>
+                            </tr>
+                            <tr class="border-b border-gray-300 bg-shrine-cream/80 font-bold">
+                                <td class="p-3 border-r border-gray-300 text-shrine-red">負債・正味財産合計</td>
+                                <td class="p-3 text-right text-shrine-red font-mono">13,000,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-6 text-xs text-gray-500 leading-relaxed">
+                    <p>※上記は一般社団法人 澪標の開示要件に則した貸借対照表の表示テストモデルです。</p>
+                    <p>※実際の会計期間が確定した後、監査を受けた貸借対照表データをこちらのHTML上に記述・反映してご使用ください。</p>
+                </div>
+            </div>
+            <div class="p-6 border-t border-shrine-gold/20 bg-shrine-gray text-right">
+                <button onclick="closeNoticeModal()" class="bg-shrine-blue hover:bg-shrine-red text-white font-semibold text-sm px-6 py-2.5 rounded transition-colors duration-300">
+                    閉じる
+                </button>
+            </div>
+        </div>
+    </div>
+
+<section id="contact" class="py-24 bg-white border-b border-shrine-gold/20">
+    <div class="max-w-2xl mx-auto px-6">
+        <div class="text-center mb-12">
+            <span class="text-shrine-red font-mincho text-xs tracking-widest font-semibold block mb-3 uppercase">CONTACT</span>
+            <h2 class="text-2xl md:text-3xl font-mincho font-bold tracking-widest text-shrine-blue">お問い合わせ</h2>
+            <p class="text-gray-500 text-sm mt-4">海洋散骨のご相談や、その他当法人へのご質問はお気軽にお寄せください。</p>
+        </div>
+
+        <form id="contactForm" name="contact" method="POST" data-netlify="true" class="space-y-6">
+            <input type="hidden" name="form-name" value="contact" />
+                
+            <div>
+                <label class="block text-sm font-mincho font-bold text-shrine-blue mb-2">お名前</label>
+                <input type="text" name="name" required class="w-full p-3 border border-gray-300 rounded focus:border-shrine-gold focus:ring-1 focus:ring-shrine-gold outline-none">
+            </div>
+            <div>
+                <label class="block text-sm font-mincho font-bold text-shrine-blue mb-2">メールアドレス</label>
+                <input type="email" name="email" required class="w-full p-3 border border-gray-300 rounded focus:border-shrine-gold focus:ring-1 focus:ring-shrine-gold outline-none">
+            </div>
+            <div>
+                <label class="block text-sm font-mincho font-bold text-shrine-blue mb-2">お問い合わせ内容</label>
+                <textarea name="message" rows="5" required class="w-full p-3 border border-gray-300 rounded focus:border-shrine-gold focus:ring-1 focus:ring-shrine-gold outline-none"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-shrine-blue text-white py-4 font-mincho font-bold tracking-widest hover:bg-shrine-red transition-colors duration-300 rounded shadow-md">
+                送信する
+            </button>
+        </form>
+
+        <script>
+          document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            
+            try {
+              await fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(formData).toString()
+              });
+              // 送信成功を確認後、サンクスページへ移動
+              window.location.href = 'success.html';
+            } catch (err) {
+              alert('送信に失敗しました。時間をおいて再度お試しください。');
+            }
+          });
+        </script>
+    </div>
+</section>
+    <footer class="bg-shrine-deep text-gray-400 py-16 border-t-2 border-shrine-gold relative">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8 mb-12">
+            <div>
+                <div class="flex items-center gap-4 text-white mb-4">
+                    <span class="text-shrine-red">
+                        <svg viewBox="0 0 100 100" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M 12,20 L 88,20" />
+                            <path d="M 12,20 L 75,80" />
+                            <path d="M 88,20 L 25,80" />
+                            <path d="M 50,20 L 50,86" />
+                        </svg>
+                    </span>
+                    <span class="font-mincho tracking-widest font-bold text-lg">一般社団法人 澪標</span>
+                </div>
+                <p class="text-xs md:text-sm leading-relaxed mb-4 text-gray-400">
+                    正しい航路を照らす「澪標」の如く、社殿の護持運営と伝統文化の保全継承、さらには供養や終活支援を通じて、人々を温かく支える一助となることを目指します。
+                </p>
+                <p class="text-[11px] text-gray-500">※当法人の維持する社殿は関係者向けの祭祀を主目的としており、一般的な観光・参拝の受付は行っておりません。</p>
+            </div>
+            <div>
+                <h4 class="font-mincho text-white tracking-widest mb-4 font-bold text-sm">所在地・お問合せ窓口</h4>
+                <p class="text-xs md:text-sm leading-relaxed text-gray-400">
+                    〒104-0061<br>
+                    東京都中央区銀座 一丁目2番3号（例）<br>
+                    電話: 03-xxxx-xxxx (代表)<br>
+                    受付時間: 9:00 〜 17:00 (平日のみ)
+                </p>
+            </div>
+            <div>
+                <h4 class="font-mincho text-white tracking-widest mb-4 font-bold text-sm">サイトマップ</h4>
+                <div class="grid grid-cols-2 gap-2 text-xs md:text-sm">
+                    <a href="#about" class="hover:text-white transition-colors duration-200">▶ 設立趣意</a>
+                    <a href="#info" class="hover:text-white transition-colors duration-200">▶ 法人概要</a>
+                    <a href="#business" class="hover:text-white transition-colors duration-200">▶ 事業内容</a>
+                    <a href="#announcements" class="hover:text-white transition-colors duration-200">▶ 決算公告</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-6xl mx-auto px-6 pt-8 border-t border-white/10 text-center text-xs">
+            <p>© 2026 一般社団法人 澪標. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // モバイルナビゲーションの開閉
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = 'fa-solid fa-xmark text-xl';
+            } else {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars text-xl';
+            }
+        }
+
+        // 決算公告モーダルの開閉
+        function openNoticeModal(id) {
+            const modal = document.getElementById('notice-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // モーダル表示時に背面スクロールを禁止
+        }
+
+        function closeNoticeModal() {
+            const modal = document.getElementById('notice-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = ''; // スクロール復帰
+        }
+    </script>
+</body>
+</html>
